@@ -1,0 +1,51 @@
+def currency_converter():
+    rates = {
+        "EUR": 0.92, "GBP": 0.75, "CAD": 1.38, 
+        "JPY": 155.0, "SAR": 3.75, "MAD": 10.10
+    }
+
+    while True:
+        print("\n=== USD CONVERTER DESK ===")
+        print("1. Convert USD ($) to another currency")
+        print("2. Convert another currency to USD ($)")
+        print("3. Exit Program")
+        
+        choice = input("press an option (1, 2, or 3): ").strip()
+        
+        if choice == "3":
+            print("👋 Goodbye!")
+            break
+            
+        elif choice not in ["1", "2"]:
+            print("❌ Invalid choice. Returning to main menu.")
+            continue  # Restarts the menu instantly
+
+        # Show currencies and get choice using our simple 2-line input style
+        print("Available currencies: EUR, GBP, CAD, JPY, SAR, MAD.")
+        other_currency = input("Enter currency code: ").upper().strip()
+        
+        if other_currency not in rates:
+            print("This currency is not available please enter a valid currency code.")
+            continue
+
+        # Get amount simply using try / except
+        amount_str = input("Enter the amount to convert: ").strip()
+
+        try:
+            # Python tries to convert it. This works for "2" AND "2.3"!
+            amount = float(amount_str)
+        except ValueError:
+            # If the user typed "abc" or had a typo, Python triggers this backup plan
+            print("❌ Invalid input. Numbers only.")
+            continue
+
+        # Calculate and Print using simple f-strings
+        if choice == "1":
+            result = amount * rates[other_currency]
+            print(f"✨ ${amount} USD = {result:.2f} {other_currency}")
+        else:
+            result = amount / rates[other_currency]
+            print(f"✨ {amount} {other_currency} = ${result:.2f} USD")
+
+if __name__ == "__main__":
+    currency_converter()
