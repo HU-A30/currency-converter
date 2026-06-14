@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USD Converter Desk</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter-box {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            color: #4df0a3;
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #bbb;
+            font-size: 14px;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4df0a3;
+            color: #121212;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #3bd392;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4df0a3;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="converter-box">
+    <h2>=== USD CONVERTER ===</h2>
+    
+    <div class="input-group">
+        <label for="direction">Conversion Direction:</label>
+        <select id="direction">
+            <option value="to_other">USD ($) to Foreign Currency</option>
+            <option value="to_usd">Foreign Currency to USD ($)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="currency">Select Currency:</label>
+        <select id="currency">
+            <option value="EUR">EUR (0.92)</option>
+            <option value="GBP">GBP (0.75)</option>
+            <option value="CAD">CAD (1.38)</option>
+            <option value="JPY">JPY (155.0)</option>
+            <option value="SAR">SAR (3.75)</option>
+            <option value="MAD">MAD (10.10)</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label for="amount">Enter Amount:</label>
+        <input type="text" id="amount" placeholder="e.g. 2.30">
+    </div>
+
+    <button onclick="convertCurrency()">Convert ✨</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    // Exact same exchange rates from your Python project
+    const rates = {
+        "EUR": 0.92, "GBP": 0.75, "CAD": 1.38, 
+        "JPY": 155.0, "SAR": 3.75, "MAD": 10.10
+    };
+
+    function convertCurrency() {
+        const direction = document.getElementById("direction").value;
+        const currency = document.getElementById("currency").value;
+        const amountInput = document.getElementById("amount").value.trim();
+        const resultDiv = document.getElementById("result");
+
+        // Web Equivalent of your Try/Except block!
+        const amount = parseFloat(amountInput);
+        if (isNaN(amount) || amount <= 0) {
+            resultDiv.innerHTML = "❌ Invalid input. Numbers only.";
+            resultDiv.style.color = "#ff4d4d";
+            return; // Stops execution (like continue)
+        }
+
+        resultDiv.style.color = "#4df0a3";
+        let finalResult = 0;
+
+        // Perform calculation based on dropdown direction
+        if (direction === "to_other") {
+            finalResult = amount * rates[currency];
+            resultDiv.innerHTML = `✨ $${amount} USD = ${finalResult.toFixed(2)} ${currency}`;
+        } else {
+            finalResult = amount / rates[currency];
+            resultDiv.innerHTML = `✨ ${amount} ${currency} = $${finalResult.toFixed(2)} USD`;
+        }
+    }
+</script>
+
+</body>
+</html>
